@@ -4,4 +4,8 @@
   border-radius: 15px;
   width: 360px;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+.error {
+  margin-bottom: 15px;
 }

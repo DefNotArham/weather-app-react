@@ -6,7 +6,7 @@ export function Header({ setCity, unit, setUnit }) {
   const [searchCity, setSearchCity] = useState();
   const [error, setError] = useState();
 
-  function setWeather() {
+  function handleSearch() {
     if (!searchCity) {
       setError("Please enter a city");
       return;
@@ -32,10 +32,10 @@ export function Header({ setCity, unit, setUnit }) {
             getCityInput(setSearchCity, e);
           }}
           onKeyDown={(e) => {
-            if (e.key === "Enter") setWeather();
+            if (e.key === "Enter") handleSearch();
           }}
         />
-        <button className="searchBtn" onClick={setWeather}>
+        <button className="searchBtn" onClick={handleSearch}>
           Search
         </button>
       </div>
