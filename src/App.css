@@ -1,0 +1,7 @@
+.weather-container {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  width: 360px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
