@@ -1,7 +1,6 @@
 import "./App.css";
 import { Header } from "./components/Header";
 import { WeatherCard } from "./components/WeatherCard";
-import { Forecast } from "./components/Forecast";
 import { useEffect, useState } from "react";
 import { getWeatherData } from "./api/weather";
 
@@ -39,7 +38,6 @@ function App() {
         <Header setCity={setCity} unit={unit} setUnit={setUnit} />
         {error && <p className="error">{error} ⚠️</p>}
         <WeatherCard weatherData={weatherData} unit={unit} />
-        <Forecast />
       </div>
     </>
   );
