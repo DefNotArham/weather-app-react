@@ -1,28 +1,19 @@
 import "./Header.css";
-import { getWeatherData } from "../api/weather";
 import { getCityInput } from "../functions/getCityInput";
 import { useState } from "react";
 
-export function Header({ setWeatherData, unit, setUnit }) {
+export function Header({ setCity, unit, setUnit }) {
   const [searchCity, setSearchCity] = useState();
   const [error, setError] = useState();
 
-  async function setWeather() {
+  function setWeather() {
     if (!searchCity) {
       setError("Please enter a city");
-      setWeatherData(null);
       return;
     }
 
-    const data = await getWeatherData(searchCity, unit);
-
-    if (data.cod === "404") {
-      setError("City not found");
-      setWeatherData(null);
-    } else {
-      setError("");
-      setWeatherData(data);
-    }
+    setError("");
+    setCity(searchCity);
   }
 
   function changeUnit() {
@@ -47,10 +38,10 @@ export function Header({ setWeatherData, unit, setUnit }) {
         <button className="searchBtn" onClick={setWeather}>
           Search
         </button>
-        <button onClick={changeUnit}>
-          {unit === "imperial" ? "°F" : "°C"}
-        </button>
       </div>
+      <button onClick={changeUnit} className="unitBtn">
+        {unit === "imperial" ? "Imperial" : "Metric"}
+      </button>
       {error && <p className="error">{error} ⚠️</p>}
     </div>
   );

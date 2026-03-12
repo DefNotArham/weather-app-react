@@ -33,3 +33,13 @@
 .error {
   margin-top: 20px;
 }
+
+.unitBtn {
+  margin-top: 10px;
+  cursor: pointer;
+  background-color: rgb(8, 164, 255);
+  border: none;
+  padding: 5px;
+  color: #fff;
+  border-radius: 5px;
+}
